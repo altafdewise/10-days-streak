@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Comeback — 7 Day Mission</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Sora:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0e0c;
+    --panel:#111714;
+    --panel2:#0d1310;
+    --green:#16d672;
+    --green-dim:#0f5132;
+    --gold:#ffd24a;
+    --ink:#e8efe9;
+    --mute:#7d8a82;
+    --line:#1f2a24;
+    --red:#ff5d5d;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+  body{
+    background:
+      radial-gradient(1200px 600px at 80% -10%, rgba(22,214,114,.10), transparent 60%),
+      radial-gradient(900px 500px at -10% 110%, rgba(255,210,74,.07), transparent 55%),
+      var(--bg);
+    color:var(--ink);
+    font-family:'Sora',sans-serif;
+    min-height:100vh;
+    padding:0 0 60px;
+    overflow-x:hidden;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 18px;}
+
+  /* HEADER */
+  header{padding:34px 0 14px;text-align:center;position:relative;}
+  .kicker{letter-spacing:.5em;font-size:11px;color:var(--green);text-transform:uppercase;font-weight:600;margin-bottom:6px;}
+  h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(46px,12vw,86px);line-height:.92;letter-spacing:.02em;}
+  h1 span{color:var(--green);}
+  .sub{color:var(--mute);font-size:13px;margin-top:8px;font-weight:300;}
+
+  /* LEVEL BAR */
+  .levelcard{
+    background:linear-gradient(180deg,var(--panel),var(--panel2));
+    border:1px solid var(--line);border-radius:18px;padding:18px 18px 16px;margin-top:18px;
+    box-shadow:0 20px 50px -30px rgba(22,214,114,.5);
+  }
+  .lvl-top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:10px;}
+  .rank{font-family:'Bebas Neue';font-size:30px;letter-spacing:.04em;}
+  .rank small{display:block;font-family:'Sora';font-size:10px;letter-spacing:.3em;color:var(--mute);text-transform:uppercase;}
+  .xp{text-align:right;font-size:12px;color:var(--mute);}
+  .xp b{color:var(--gold);font-size:20px;font-family:'Bebas Neue';letter-spacing:.05em;}
+  .bar{height:12px;background:#0a0f0c;border-radius:99px;overflow:hidden;border:1px solid var(--line);}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green-dim),var(--green));border-radius:99px;transition:width .6s cubic-bezier(.2,.9,.2,1);}
+
+  .stats{display:flex;gap:10px;margin-top:14px;}
+  .stat{flex:1;background:#0b110e;border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center;}
+  .stat .n{font-family:'Bebas Neue';font-size:30px;line-height:1;}
+  .stat .n.fire{color:var(--gold);}
+  .stat .l{font-size:9.5px;letter-spacing:.18em;color:var(--mute);text-transform:uppercase;margin-top:4px;}
+
+  /* DAY TABS */
+  .days{display:flex;gap:7px;margin:22px 0 14px;overflow-x:auto;padding-bottom:4px;}
+  .day{flex:0 0 auto;width:46px;height:54px;border-radius:12px;border:1px solid var(--line);background:var(--panel);
+       display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:.2s;}
+  .day b{font-family:'Bebas Neue';font-size:22px;line-height:1;}
+  .day small{font-size:8px;color:var(--mute);letter-spacing:.1em;margin-top:2px;}
+  .day.active{border-color:var(--green);background:linear-gradient(180deg,rgba(22,214,114,.18),transparent);box-shadow:0 0 0 1px var(--green) inset;}
+  .day.done{border-color:var(--green-dim);}
+  .day.done .tick{color:var(--green);font-size:11px;}
+
+  /* TASK CARD */
+  .card{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:18px;padding:6px 6px 10px;}
+  .cardhead{display:flex;justify-content:space-between;align-items:center;padding:14px 14px 8px;}
+  .cardhead h2{font-family:'Bebas Neue';font-size:26px;letter-spacing:.03em;}
+  .cardhead .pct{font-size:12px;color:var(--mute);}
+  .cardhead .pct b{color:var(--green);}
+
+  .task{display:flex;align-items:center;gap:13px;padding:13px 14px;border-radius:13px;cursor:pointer;transition:.15s;border:1px solid transparent;}
+  .task:active{transform:scale(.99);}
+  .task:hover{background:#0c120f;}
+  .check{width:26px;height:26px;border-radius:8px;border:2px solid var(--line);flex:0 0 auto;display:flex;align-items:center;justify-content:center;transition:.2s;}
+  .check svg{width:15px;height:15px;opacity:0;transform:scale(.4);transition:.2s;}
+  .task.on .check{background:var(--green);border-color:var(--green);}
+  .task.on .check svg{opacity:1;transform:scale(1);}
+  .task .body{flex:1;min-width:0;}
+  .task .t{font-size:14.5px;font-weight:600;}
+  .task .d{font-size:11px;color:var(--mute);margin-top:1px;font-weight:300;}
+  .task.on .t{color:var(--green);}
+  .task .pts{font-family:'Bebas Neue';font-size:18px;color:var(--gold);opacity:.5;letter-spacing:.04em;}
+  .task.on .pts{opacity:1;}
+  .pillar{font-size:8.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);padding:2px 7px;border:1px solid var(--line);border-radius:99px;}
+
+  .note{margin:14px 6px 4px;}
+  .note label{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);display:block;margin-bottom:6px;}
+  .note textarea{width:100%;background:#0b110e;border:1px solid var(--line);border-radius:12px;color:var(--ink);
+    font-family:'Sora';font-size:13px;padding:11px;resize:vertical;min-height:56px;}
+  .note textarea:focus{outline:none;border-color:var(--green-dim);}
+
+  /* RULE STRIP */
+  .rule{display:flex;gap:10px;align-items:flex-start;background:rgba(255,93,93,.06);border:1px solid rgba(255,93,93,.25);
+    border-radius:14px;padding:13px 15px;margin-top:18px;font-size:12.5px;color:#ffc9c9;line-height:1.5;}
+  .rule b{color:#ff8a8a;}
+
+  .quote{text-align:center;color:var(--mute);font-size:12.5px;font-style:italic;margin:26px 12px 4px;line-height:1.6;}
+  .resetbtn{display:block;margin:22px auto 0;background:none;border:1px solid var(--line);color:var(--mute);
+    font-family:'Sora';font-size:11px;letter-spacing:.1em;padding:8px 16px;border-radius:99px;cursor:pointer;}
+  .resetbtn:hover{border-color:var(--red);color:var(--red);}
+
+  /* TOAST */
+  #toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(120px);
+    background:var(--green);color:#04150b;font-weight:700;padding:13px 22px;border-radius:99px;font-size:14px;
+    box-shadow:0 12px 30px -8px rgba(22,214,114,.6);transition:transform .4s cubic-bezier(.2,1.4,.3,1);z-index:50;}
+  #toast.show{transform:translateX(-50%) translateY(0);}
+
+  /* confetti */
+  .conf{position:fixed;width:9px;height:14px;top:-20px;z-index:60;pointer-events:none;border-radius:2px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">7 Day Mission</div>
+    <h1>THE <span>COMEBACK</span></h1>
+    <div class="sub">Discipline first. Everything else follows. — started 4 June</div>
+  </header>
+
+  <div class="levelcard">
+    <div class="lvl-top">
+      <div class="rank" id="rank">SLEEPER<small>Current Rank</small></div>
+      <div class="xp"><b id="xpNow">0</b> / <span id="xpMax">100</span> XP</div>
+    </div>
+    <div class="bar"><i id="xpbar"></i></div>
+    <div class="stats">
+      <div class="stat"><div class="n fire" id="streak">0</div><div class="l">Day Streak</div></div>
+      <div class="stat"><div class="n" id="totalDone">0</div><div class="l">Tasks Done</div></div>
+      <div class="stat"><div class="n" id="perfect">0</div><div class="l">Perfect Days</div></div>
+    </div>
+  </div>
+
+  <div class="days" id="days"></div>
+
+  <div class="card">
+    <div class="cardhead">
+      <h2 id="dayTitle">Day 1</h2>
+      <div class="pct"><b id="dayPct">0%</b> complete</div>
+    </div>
+    <div id="tasks"></div>
+    <div class="note">
+      <label>Energy 1–10 + one honest line about today</label>
+      <textarea id="noteBox" placeholder="e.g. 6/10 — woke late but trained and delivered Figma work"></textarea>
+    </div>
+  </div>
+
+  <div class="rule">
+    <span>⚠️</span>
+    <div>The only rule that matters: <b>never miss two days in a row.</b> One bad day is a dot, not a line. Miss once = human. Miss twice = the old you creeping back. Don't give it day two.</div>
+  </div>
+
+  <div class="quote" id="quote"></div>
+  <button class="resetbtn" id="reset">reset all progress</button>
+</div>
+
+<div id="toast"></div>
+
+<script>
+const TASKS = [
+  {t:"Fajr / Namaz", d:"Your anchor. Start the day owed to no one but Allah.", p:"Deen", pts:15},
+  {t:"Quran — a few lines", d:"Doesn't need to be a lot. Just reconnect.", p:"Deen", pts:10},
+  {t:"Slept before 12 / woke before Fajr", d:"The master switch for energy & mood.", p:"Body", pts:15},
+  {t:"No screen first 30 min", d:"No phone, no her chat, no scroll on waking.", p:"Mind", pts:10},
+  {t:"Boxing or run", d:"Burn the restless energy. Even 20 min counts.", p:"Body", pts:15},
+  {t:"No fap", d:"The root habit. Win this, win the day.", p:"Mind", pts:20},
+  {t:"Ate clean — no junk binge", d:"Real food. No chips marathon.", p:"Body", pts:10},
+  {t:"Freelance / agency work — 1 hr+", d:"Cash in this month. Deliver, don't delay.", p:"Money", pts:15},
+  {t:"Startup task — at least 1", d:"You hold 30%. Act like it.", p:"Build", pts:10},
+  {t:"Cybersecurity — 30 min+", d:"Your long game. Compound it daily.", p:"Build", pts:10},
+];
+const MAXDAY = 7;
+const DAYXP = TASKS.reduce((a,b)=>a+b.pts,0);
+const RANKS = [
+  {min:0,name:"SLEEPER"},{min:DAYXP*1,name:"WAKING UP"},{min:DAYXP*2.2,name:"FIGHTER"},
+  {min:DAYXP*3.6,name:"DISCIPLINED"},{min:DAYXP*5,name:"RELENTLESS"},{min:DAYXP*6.2,name:"COMEBACK KING"}
+];
+const QUOTES = [
+  "You don't rise to your goals. You fall to your systems. Build the system.",
+  "The man you want to be is on the other side of the things you're avoiding.",
+  "Motivation is rented. Discipline is owned.",
+  "She isn't waiting for the perfect message. She's watching who you become.",
+  "Energy follows sleep. Money follows work. Peace follows prayer.",
+  "One bad day is a dot. Never let it become a line.",
+  "Show up for yourself the way you keep showing up for everyone else."
+];
+
+let state = load();
+let cur = firstUnfinishedOrToday();
+
+function load(){
+  try{const s=JSON.parse(localStorage.getItem("comeback7"));if(s&&s.days)return s;}catch(e){}
+  return {days:Array.from({length:MAXDAY},()=>({tasks:Array(TASKS.length).fill(false),note:""}))};
+}
+function save(){localStorage.setItem("comeback7",JSON.stringify(state));}
+function firstUnfinishedOrToday(){
+  for(let i=0;i<MAXDAY;i++){if(state.days[i].tasks.some(x=>!x))return i;}
+  return MAXDAY-1;
+}
+
+function totalXP(){let x=0;state.days.forEach(d=>d.tasks.forEach((v,i)=>{if(v)x+=TASKS[i].pts;}));return x;}
+function streak(){
+  let s=0;
+  for(let i=0;i<MAXDAY;i++){
+    const done=state.days[i].tasks.filter(Boolean).length;
+    if(done>=6) s++; else if(i<cur) s=s; // count days with 6+ ticks
+  }
+  // simpler: consecutive from day1 with >=6
+  s=0;for(let i=0;i<MAXDAY;i++){if(state.days[i].tasks.filter(Boolean).length>=6)s++;else break;}
+  return s;
+}
+function perfectDays(){return state.days.filter(d=>d.tasks.every(Boolean)).length;}
+function tasksDone(){let n=0;state.days.forEach(d=>n+=d.tasks.filter(Boolean).length);return n;}
+
+function rankFor(xp){let r=RANKS[0];RANKS.forEach(k=>{if(xp>=k.min)r=k;});return r;}
+
+function render(){
+  // days strip
+  const dwrap=document.getElementById("days");dwrap.innerHTML="";
+  for(let i=0;i<MAXDAY;i++){
+    const done=state.days[i].tasks.every(Boolean);
+    const el=document.createElement("div");
+    el.className="day"+(i===cur?" active":"")+(done?" done":"");
+    el.innerHTML=`<b>${i+1}</b><small>${done?'<span class="tick">✔ DONE</span>':'DAY'}</small>`;
+    el.onclick=()=>{cur=i;render();};
+    dwrap.appendChild(el);
+  }
+  // tasks
+  const tw=document.getElementById("tasks");tw.innerHTML="";
+  state.days[cur].tasks.forEach((on,i)=>{
+    const T=TASKS[i];
+    const el=document.createElement("div");
+    el.className="task"+(on?" on":"");
+    el.innerHTML=`
+      <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="#04150b" stroke-width="3.5"><path d="M5 12l5 5L20 6"/></svg></div>
+      <div class="body"><div class="t">${T.t}</div><div class="d">${T.d}</div></div>
+      <div style="text-align:right"><div class="pts">+${T.pts}</div><div class="pillar">${T.p}</div></div>`;
+    el.onclick=()=>{toggle(i,el);};
+    tw.appendChild(el);
+  });
+  // note
+  document.getElementById("noteBox").value=state.days[cur].note||"";
+  document.getElementById("dayTitle").textContent="Day "+(cur+1);
+  const dp=Math.round(state.days[cur].tasks.filter(Boolean).length/TASKS.length*100);
+  document.getElementById("dayPct").textContent=dp+"%";
+
+  // stats
+  const xp=totalXP();const rk=rankFor(xp);
+  const nextRank=RANKS.find(r=>r.min>xp);
+  const base=rk.min;const top=nextRank?nextRank.min:xp;
+  document.getElementById("rank").innerHTML=rk.name+"<small>Current Rank</small>";
+  document.getElementById("xpNow").textContent=xp;
+  document.getElementById("xpMax").textContent=nextRank?Math.round(top):xp;
+  const pctBar=nextRank?((xp-base)/(top-base)*100):100;
+  document.getElementById("xpbar").style.width=Math.min(100,pctBar)+"%";
+  document.getElementById("streak").textContent=streak();
+  document.getElementById("totalDone").textContent=tasksDone();
+  document.getElementById("perfect").textContent=perfectDays();
+  document.getElementById("quote").textContent='"'+QUOTES[cur%QUOTES.length]+'"';
+}
+
+function toggle(i,el){
+  const was=state.days[cur].tasks[i];
+  state.days[cur].tasks[i]=!was;
+  save();
+  if(!was){
+    el.classList.add("on");
+    if(state.days[cur].tasks.every(Boolean)){toast("DAY "+(cur+1)+" PERFECT! 🔥");burst();}
+    else toast("+"+TASKS[i].pts+" XP");
+  }
+  // re-render stats without full flicker
+  setTimeout(render,120);
+}
+
+let tt;
+function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),1500);}
+function burst(){
+  const cols=["#16d672","#ffd24a","#e8efe9","#0f5132"];
+  for(let i=0;i<70;i++){
+    const c=document.createElement("div");c.className="conf";
+    c.style.left=Math.random()*100+"vw";c.style.background=cols[i%cols.length];
+    c.style.transform="rotate("+Math.random()*360+"deg)";
+    document.body.appendChild(c);
+    const fall=600+Math.random()*900;
+    c.animate([{transform:c.style.transform,top:"-20px",opacity:1},
+      {top:(70+Math.random()*30)+"vh",opacity:0}],{duration:fall+1200,easing:"cubic-bezier(.3,.6,.4,1)"});
+    setTimeout(()=>c.remove(),fall+1300);
+  }
+}
+
+document.getElementById("noteBox").addEventListener("input",e=>{state.days[cur].note=e.target.value;save();});
+document.getElementById("reset").onclick=()=>{if(confirm("Wipe all 7 days and start fresh?")){localStorage.removeItem("comeback7");state=load();cur=0;render();}};
+
+render();
+</script>
+</body>
+</html>
